@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Checkers Master</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- ══════════════════════════════════════════════════════════════
+         HOME SCREEN
+         ══════════════════════════════════════════════════════════════ -->
+    <div class="home-screen" id="mode-selector">
+        <div class="home-content">
+
+            <!-- Brand -->
+            <div class="brand">
+                <div class="brand-crest">♔</div>
+                <h1 class="brand-title">Checkers Master</h1>
+                <p class="brand-tagline">Classic strategy, polished for your pocket</p>
+            </div>
+
+            <!-- XP / Rank bar -->
+            <div class="rank-bar" id="rank-bar">
+                <div class="rank-bar-top">
+                    <span id="rank-label" class="rank-label">Beginner</span>
+                    <span id="xp-label" class="xp-label">0 XP</span>
+                </div>
+                <div class="rank-track">
+                    <div class="rank-fill" id="rank-fill" style="width:0%"></div>
+                </div>
+                <p class="rank-next" id="rank-next"></p>
+            </div>
+
+            <!-- Daily Challenge card -->
+            <div class="panel-card" id="daily-card">
+                <button class="panel-header" id="daily-toggle">
+                    <span class="panel-icon">📅</span>
+                    <span class="panel-title">Daily Challenge</span>
+                    <span class="panel-arrow" id="daily-arrow">›</span>
+                </button>
+                <div class="panel-body" id="daily-body">
+                    <p id="daily-desc" class="daily-desc"></p>
+                    <div class="daily-progress-row">
+                        <div class="daily-track">
+                            <div class="daily-fill" id="daily-fill" style="width:0%"></div>
+                        </div>
+                        <span id="daily-fraction" class="daily-fraction">0 / 0</span>
+                    </div>
+                    <p id="daily-done" class="daily-done" style="display:none">✅ Completed today!</p>
+                </div>
+            </div>
+
+            <!-- Mode cards -->
+            <div class="mode-cards">
+                <button id="local-btn" class="mode-card">
+                    <span class="mode-card-icon">👥</span>
+                    <span class="mode-card-text">
+                        <span class="mode-card-title">Local 2-Player</span>
+                        <span class="mode-card-sub">Pass and play on one device</span>
+                    </span>
+                    <span class="mode-card-arrow">›</span>
+                </button>
+                <button id="ai-btn" class="mode-card">
+                    <span class="mode-card-icon">🤖</span>
+                    <span class="mode-card-text">
+                        <span class="mode-card-title">Play vs AI</span>
+                        <span class="mode-card-sub">Choose your challenge</span>
+                    </span>
+                    <span class="mode-card-arrow">›</span>
+                </button>
+            </div>
+
+            <!-- AI difficulty selector -->
+            <div class="difficulty-selector" id="difficulty-selector">
+                <p class="difficulty-label">Select difficulty</p>
+                <div class="difficulty-cards">
+                    <button id="easy-btn" class="difficulty-card difficulty-easy">
+                        <span class="difficulty-icon">🌱</span>
+                        <span class="difficulty-name">Easy</span>
+                        <span class="difficulty-desc">Relaxed pace</span>
+                    </button>
+                    <button id="medium-btn" class="difficulty-card difficulty-medium">
+                        <span class="difficulty-icon">⚡</span>
+                        <span class="difficulty-name">Medium</span>
+                        <span class="difficulty-desc">Balanced challenge</span>
+                    </button>
+                    <button id="hard-btn" class="difficulty-card difficulty-hard">
+                        <span class="difficulty-icon">🔥</span>
+                        <span class="difficulty-name">Hard</span>
+                        <span class="difficulty-desc">Plays to win</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bottom panels row: Stats | Achievements | Themes -->
+            <div class="bottom-panels">
+
+                <!-- Stats panel -->
+                <div class="panel-card panel-card-sm">
+                    <button class="panel-header" id="stats-toggle">
+                        <span class="panel-icon">📊</span>
+                        <span class="panel-title">Stats</span>
+                        <span class="panel-arrow" id="stats-arrow">›</span>
+                    </button>
+                    <div class="panel-body" id="stats-body">
+                        <div class="stats-grid" id="stats-grid"></div>
+                    </div>
+                </div>
+
+                <!-- Achievements panel -->
+                <div class="panel-card panel-card-sm">
+                    <button class="panel-header" id="ach-toggle">
+                        <span class="panel-icon">🏅</span>
+                        <span class="panel-title">Badges</span>
+                        <span class="panel-arrow" id="ach-arrow">›</span>
+                    </button>
+                    <div class="panel-body" id="ach-body">
+                        <div class="ach-list" id="ach-list"></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Themes panel (full width) -->
+            <div class="panel-card" id="theme-card">
+                <button class="panel-header" id="theme-toggle">
+                    <span class="panel-icon">🎨</span>
+                    <span class="panel-title">Themes</span>
+                    <span class="panel-arrow" id="theme-arrow">›</span>
+                </button>
+                <div class="panel-body" id="theme-body">
+                    <div class="theme-grid" id="theme-grid"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════════
+         GAME SCREEN
+         ══════════════════════════════════════════════════════════════ -->
+    <div class="game-container" id="game-container">
+
+        <header class="game-header">
+            <h1 class="game-title">Checkers Master</h1>
+        </header>
+
+        <div class="game-info" id="game-info">
+            <div class="turn-card">
+                <div id="turn-dot" class="turn-dot white-turn"></div>
+                <span id="current-turn">White's Turn</span>
+                <div id="thinking-indicator" class="thinking-indicator">
+                    <div class="thinking-dot"></div>
+                    <div class="thinking-dot"></div>
+                    <div class="thinking-dot"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="board-frame" id="board-frame">
+            <div class="board" id="board"></div>
+        </div>
+
+        <div class="controls">
+            <button id="back-btn" class="ctrl-btn ctrl-secondary">
+                <span class="ctrl-icon">☰</span><span class="ctrl-label">Menu</span>
+            </button>
+            <button id="reset-btn" class="ctrl-btn ctrl-primary">
+                <span class="ctrl-icon">↻</span><span class="ctrl-label">New Game</span>
+            </button>
+            <button id="sound-btn" class="ctrl-btn ctrl-secondary ctrl-icon-only" title="Toggle sound">
+                <span class="ctrl-icon">🔊</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════════
+         GAME-OVER MODAL
+         ══════════════════════════════════════════════════════════════ -->
+    <div id="modal-overlay" class="modal-overlay" style="display:none;">
+        <div class="modal-box modal-result">
+            <div id="modal-trophy" class="modal-trophy">🏆</div>
+            <h2 id="modal-title" class="modal-title">Game Over</h2>
+            <p id="modal-body" class="modal-body"></p>
+            <div class="modal-xp-gain" id="modal-xp-gain" style="display:none">
+                <span id="modal-xp-text"></span>
+            </div>
+            <button id="modal-play-again" class="modal-btn modal-btn-primary">Play Again</button>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════════
+         CONFIRM MODAL
+         ══════════════════════════════════════════════════════════════ -->
+    <div id="confirm-overlay" class="modal-overlay" style="display:none;">
+        <div class="modal-box">
+            <div class="modal-icon">↻</div>
+            <h2 id="confirm-title" class="modal-title">Start a new game?</h2>
+            <p id="confirm-body" class="modal-body">Your current progress will be lost.</p>
+            <div class="modal-actions">
+                <button id="confirm-no" class="modal-btn modal-btn-secondary">Cancel</button>
+                <button id="confirm-yes" class="modal-btn modal-btn-primary">New Game</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast + confetti layers -->
+    <div id="toast-container" class="toast-container"></div>
+    <div id="confetti-layer" class="confetti-layer"></div>
+
+    <script src="main.js"></script>
+</body>
+</html>
